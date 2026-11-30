@@ -202,7 +202,7 @@ async function sendEmailViaResend(env, { subject, html, text, replyTo }) {
 function renderPostcardHtml(unsubUrl) {
   // Inline-styled, table-based HTML — built for the lowest-common-denominator
   // email client (Outlook, Gmail dark mode, iOS Mail). Fonts use a system
-  // serif/sans stack with Google Fonts as progressive enhancement.
+  // serif/sans stack, with our self-hosted Fraunces/Inter as progressive enhancement.
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -212,7 +212,7 @@ function renderPostcardHtml(unsubUrl) {
 <meta name="supported-color-schemes" content="light">
 <title>A postcard from Yander</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap');
+  @import url('https://yander.app/assets/fonts/fonts.css');
   body { margin:0; padding:0; background:#062418; }
   a { color:#e8954f; }
   @media (prefers-color-scheme: dark) {
@@ -437,7 +437,7 @@ function unsubscribePage(message, isError) {
   const tone = isError ? "#e8954f" : "#fbe6c2";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unsubscribed — Yander</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap');
+  @import url('/assets/fonts/fonts.css');
   html,body{margin:0;padding:0;background:#062418;color:#f7f3ec;font-family:'Inter',-apple-system,Segoe UI,sans-serif;min-height:100vh;}
   main{max-width:560px;margin:0 auto;padding:80px 24px 40px;text-align:center;}
   h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:42px;line-height:1.1;margin:24px 0 12px;}
@@ -690,6 +690,13 @@ export default {
             "Cache-Control": "public, max-age=3600",
           },
         });
+      }
+      // Self-hosted fonts rarely change: let browsers keep them for 30 days.
+      if (url.pathname.startsWith("/assets/fonts/") && resp.status === 200) {
+        const headers = new Headers(resp.headers);
+        headers.set("Cache-Control", "public, max-age=2592000");
+        headers.set("Access-Control-Allow-Origin", "*");
+        return new Response(resp.body, { status: 200, headers });
       }
       return resp;
     }
