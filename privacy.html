@@ -146,13 +146,21 @@
         <li>You can refuse the browser location prompt at any time; Yander remains usable without it.</li>
       </ul>
 
-      <h3>2.5 Usage and diagnostic data</h3>
+      <h3>2.5 Shared route links (only when you share)</h3>
+      <ul>
+        <li>When you tap Share journey, then Create link, we store that journey on our server so the link can be short: the start and end as you typed them and their map points, the route line, distance, time, travel mode and any stops. We also draw a preview picture of the route from it, which messaging apps show with the link.</li>
+        <li><strong>Anyone with the link can see it</strong>, including where the route starts and ends. Links aren't listed or searchable in Yander, and we ask search engines not to index them. Apps you send the link through, such as WhatsApp, may keep their own copy of the preview.</li>
+        <li>A link isn't tied to your account, and you don't need an account to make one. It stops working and is deleted 30 days after you make it.</li>
+        <li>You can delete a link sooner from the device you made it on: tap <strong>Share journey</strong>, then <strong>Delete link</strong>, or open <strong>Links shared from this device</strong>. That device keeps a private code for each link, so only it can delete the link. If you no longer have that device, email <strong>privacy@yander.app</strong> with the link and we'll delete it.</li>
+      </ul>
+
+      <h3>2.6 Usage and diagnostic data</h3>
       <ul>
         <li>We don't use analytics, advertising or tracking cookies in the app. On this website, Cloudflare Web Analytics counts visits without cookies or any identifier stored on your device.</li>
         <li>Server-side logs containing your IP address, request path, response status and timestamp — kept for up to 30 days for security and abuse-prevention purposes, then automatically deleted or anonymised.</li>
       </ul>
 
-      <h3>2.6 Cookies and similar technologies</h3>
+      <h3>2.7 Cookies and similar technologies</h3>
       <p>See <a href="#cookies">Section 7</a> for every cookie and item of on-device storage we use.</p>
 
       <h2 id="how">3. How we use your data and the lawful basis</h2>
@@ -162,6 +170,7 @@
           <tbody>
             <tr><td>Create and maintain your account</td><td>Account information, authentication data</td><td>Contract (Art. 6(1)(b))</td></tr>
             <tr><td>Provide route planning and navigation</td><td>Saved content, device location (in-use only)</td><td>Contract (Art. 6(1)(b))</td></tr>
+            <tr><td>Make a short link when you share a journey</td><td>Shared route links</td><td>Contract (Art. 6(1)(b))</td></tr>
             <tr><td>Send password-reset and essential service emails</td><td>Email address</td><td>Contract (Art. 6(1)(b))</td></tr>
             <tr><td>Operate, secure and improve the service</td><td>Server logs, website visit counts (no cookies)</td><td>Legitimate interests (Art. 6(1)(f))</td></tr>
             <tr><td>Detect, prevent and investigate abuse</td><td>Server logs</td><td>Legitimate interests (Art. 6(1)(f))</td></tr>
@@ -253,6 +262,7 @@
             <tr><td><code>sr_auth_token</code><br/>Local storage</td><td>Your sign-in token, so you stay signed in between visits</td><td>Until you sign out (expires after 30 days)</td></tr>
             <tr><td>Your settings, e.g. <code>scenic_units</code>, <code>nav_voice</code><br/>Local storage</td><td>Remembers your choices, such as miles or km, map style, voice, alerts and stop types, and whether you've seen the welcome screens and notices. Stays on your device; not sent to us</td><td>Until you clear your browser data</td></tr>
             <tr><td><code>scenic_journey</code><br/>Session storage</td><td>Keeps the route you're viewing if the page reloads</td><td>Until you close the tab</td></tr>
+            <tr><td><code>yander_shared_links</code><br/>Local storage</td><td>The links you've shared from this device, with the private code that lets you delete each one. Stays on your device</td><td>Until the link expires or you delete it, or you clear your browser data</td></tr>
             <tr><td><code>yander_free_roam</code><br/>Local storage</td><td>The journey you're recording in Free Roam (your track, pins and times), so it isn't lost if the app closes. Stays on your device; only sent to us if you tap Save</td><td>Until you save or discard the journey</td></tr>
             <tr><td><code>yander-v1</code><br/>Offline cache</td><td>A copy of the app's own files (not your data), so it opens quickly and works offline</td><td>Until the app updates or you clear your browser data</td></tr>
           </tbody>
@@ -269,7 +279,8 @@
           <thead><tr><th>Data</th><th>Retention period</th></tr></thead>
           <tbody>
             <tr><td>Account record (email, display name)</td><td>Until you delete your account</td></tr>
-            <tr><td>Saved routes and plans</td><td>Until you delete them, or 90 days after account deletion</td></tr>
+            <tr><td>Shared route links</td><td>30 days from when you make the link, or sooner if you delete it</td></tr>
+            <tr><td>Saved routes and plans</td><td>Until you delete them or your account</td></tr>
             <tr><td>Server logs (IP, request metadata)</td><td>30 days</td></tr>
             <tr><td>Email-marketing list</td><td>Until you unsubscribe</td></tr>
             <tr><td>Backups</td><td>Rolling 30-day backup window; data in a backup is treated as deleted once it ages out of the window</td></tr>
