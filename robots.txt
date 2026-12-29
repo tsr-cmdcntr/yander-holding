@@ -1,4 +1,4 @@
-# Yander — coming 2026.
+# Yander — coming soon.
 # We're open to indexing while we wait.
 
 User-agent: *
