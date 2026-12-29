@@ -320,7 +320,7 @@ def make_og_card():
 
     d = ImageDraw.Draw(card_rgba)
     text_x = y_x + y_im.width + 70
-    d.text((text_x, 210), "COMING 2026", fill=AMBER, font=italic)
+    d.text((text_x, 210), "COMING SOON", fill=AMBER, font=italic)
     d.text((text_x, 250), "yander", fill=PAPER, font=serif_bold)
     d.text((text_x, 410), "The route less taken.", fill=PAPER, font=sans)
 

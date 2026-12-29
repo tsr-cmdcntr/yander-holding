@@ -119,7 +119,7 @@ def make_og_card():
     # Eyebrow
     d.text(
         (text_x, 210),
-        "COMING 2026",
+        "COMING SOON",
         fill=AMBER,
         font=eyebrow_font,
     )
