@@ -816,7 +816,6 @@ svg {
   display: flex;
   flex-direction: column;
 }
-.plans--single { grid-template-columns: minmax(0, 480px); justify-content: center; }
 .plan--premium {
   background: linear-gradient(180deg, rgba(217, 122, 60, 0.08) 0%, rgba(247, 243, 236, 0.04) 100%);
   border-color: rgba(217, 122, 60, 0.5);
@@ -1078,7 +1077,7 @@ svg {
 @media (max-width: 960px) {
   .pillar-grid { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); }
-  .plans, .plans--single { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
   .ipads { gap: 56px; }
   .ipads__row { grid-template-columns: 1fr; gap: 56px; }
   .ipad--left, .ipad--center, .ipad--right { transform: none; }
