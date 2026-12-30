@@ -164,6 +164,12 @@
       <h3>2.7 Cookies and similar technologies</h3>
       <p>See <a href="#cookies">Section 7</a> for every cookie and item of on-device storage we use.</p>
 
+      <h3>2.8 Payments (only if you buy)</h3>
+      <ul>
+        <li>If you buy Yander Plus or a Week Pass: what you bought, the dates, the amounts paid or refunded, and which emails we've sent you about it.</li>
+        <li>Reference numbers from Stripe, which takes the payment. You enter your card details on Stripe's page. We never receive or store your full card number.</li>
+      </ul>
+
       <h2 id="how">3. How we use your data and the lawful basis</h2>
       <div class="legal-table-wrap">
         <table class="legal-table">
@@ -173,6 +179,8 @@
             <tr><td>Provide route planning and navigation</td><td>Saved content, device location (in-use only)</td><td>Contract (Art. 6(1)(b))</td></tr>
             <tr><td>Make a short link when you share a journey</td><td>Shared route links</td><td>Contract (Art. 6(1)(b))</td></tr>
             <tr><td>Send password-reset and essential service emails</td><td>Email address</td><td>Contract (Art. 6(1)(b))</td></tr>
+            <tr><td>Take payments, give refunds and run your membership</td><td>Payment records, email address, name if you've given one</td><td>Contract (Art. 6(1)(b))</td></tr>
+            <tr><td>Keep tax and accounting records</td><td>Payment records</td><td>Legal obligation (Art. 6(1)(c))</td></tr>
             <tr><td>Operate, secure and improve the service</td><td>Server logs, website visit counts (no cookies)</td><td>Legitimate interests (Art. 6(1)(f))</td></tr>
             <tr><td>Detect, prevent and investigate abuse</td><td>Server logs, IP address and browser details from sign-up</td><td>Legitimate interests (Art. 6(1)(f))</td></tr>
             <tr><td>Marketing emails (waitlist updates, launch announcements)</td><td>Email address</td><td>Consent (Art. 6(1)(a)) — withdrawable at any time</td></tr>
@@ -193,7 +201,8 @@
             <tr><td><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a></td><td>CDN, DNS and DDoS protection, the Turnstile security check when you sign up or sign in to the app, and visitor counts for this website (Cloudflare Web Analytics, which sets no cookies)</td><td>IP address, request metadata</td></tr>
             <tr><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Sign-in)</td><td>OAuth authentication if you choose Google sign-in</td><td>Email address, Google account ID</td></tr>
             <tr><td><a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a> (Claude)</td><td>AI route descriptions and trip planning</td><td>The text of your prompt, not your account identity</td></tr>
-            <tr><td><a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a></td><td>Transactional email delivery (password reset, waitlist)</td><td>Email address, message content</td></tr>
+            <tr><td><a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a></td><td>Transactional email delivery (password reset, membership emails, waitlist)</td><td>Email address, message content</td></tr>
+            <tr><td><a href="https://stripe.com/gb/privacy" rel="noopener">Stripe</a></td><td>Card payments and refunds for Yander Plus and the Week Pass, if you buy. Stripe also uses some data for its own purposes, such as preventing fraud</td><td>Your email address, your name if you've given one, your Yander account number and what you bought. You give your card details straight to Stripe</td></tr>
             <tr><td><a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap</a> (Hyperknot Software Kft., Hungary, hosted by Hetzner in Germany and Finland, delivered through Cloudflare)</td><td>Main map styles in the app: Road, Terrain and Dark</td><td>IP address, browser details and the map area you're viewing, sent straight from your browser. OpenFreeMap deletes access and error logs after 7 days. Access logs exclude IP addresses and requested URLs. Error logs may contain both. Security logs may include IP addresses for up to 30 days. Cloudflare may process requests outside the EEA under EU standard contractual clauses.</td></tr>
             <tr><td><a href="https://overpass.private.coffee/" rel="noopener">Private.coffee</a> (Austria)</td><td>Local event searches and backup searches for stops and rivers</td><td>Route areas or the event search point and radius, sent from our server. Your IP address and account are not shared</td></tr>
             <tr><td><a href="https://openrouteservice.org/terms-of-service/" rel="noopener">openrouteservice</a> (HeiGIT gGmbH, Germany)</td><td>Walking and cycling routes, and the driving backup</td><td>Route start, end and stop coordinates, sent from our server. Your IP address and account are not shared</td></tr>
@@ -260,6 +269,7 @@
           <thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead>
           <tbody>
             <tr><td><code>connect.sid</code><br/>Cookie</td><td>Keeps you signed in. Set when you sign up or sign in. Scripts can't read it (HttpOnly) and it's only sent over HTTPS</td><td>30 days, or until you sign out</td></tr>
+            <tr><td><code>yander_plan</code><br/>Cookie</td><td>Lets map pictures load for Yander Plus members. It only says that this device is on Plus, not who you are. Scripts can't read it (HttpOnly)</td><td>Up to 2 days, renewed while you use Yander Plus</td></tr>
             <tr><td><code>sr_auth_token</code><br/>Local storage</td><td>Your sign-in token, so you stay signed in between visits</td><td>Until you sign out (expires after 30 days)</td></tr>
             <tr><td>Your settings, e.g. <code>scenic_units</code>, <code>nav_voice</code><br/>Local storage</td><td>Remembers your choices, such as miles or km, map style, voice, alerts and stop types, and whether you've seen the welcome screens and notices. Stays on your device; not sent to us</td><td>Until you clear your browser data</td></tr>
             <tr><td><code>scenic_journey</code><br/>Session storage</td><td>Keeps the route you're viewing if the page reloads</td><td>Until you close the tab</td></tr>
@@ -269,7 +279,7 @@
           </tbody>
         </table>
       </div>
-      <p>When you sign up, sign in or reset your password in the app, Cloudflare's Turnstile security check runs in a small frame from Cloudflare and may use its own cookies or storage to tell people from bots. See Cloudflare's <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile Privacy Addendum</a>. If you choose Sign in with Google, Google sets its own cookies on its own website under <a href="https://policies.google.com/technologies/cookies" rel="noopener">Google's cookie policy</a>.</p>
+      <p>When you sign up, sign in or reset your password in the app, Cloudflare's Turnstile security check runs in a small frame from Cloudflare and may use its own cookies or storage to tell people from bots. See Cloudflare's <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile Privacy Addendum</a>. Stripe's payment page is on its own website and sets its own cookies there. See <a href="https://stripe.com/gb/legal/cookies-policy" rel="noopener">Stripe's cookie policy</a>. If you choose Sign in with Google, Google sets its own cookies on its own website under <a href="https://policies.google.com/technologies/cookies" rel="noopener">Google's cookie policy</a>.</p>
 
       <h3>7.3 Your choices</h3>
       <p>Everything above is needed to provide the service you ask for or to remember your own choices, so there is nothing to opt in to. If we ever add optional cookies, such as analytics, we will ask for your consent first and update this section. You can delete cookies and site data at any time in your browser settings; you will then need to sign in again and set your preferences again. Signing out removes your sign-in token and ends your session.</p>
@@ -283,13 +293,15 @@
             <tr><td>IP address and browser details from sign-up</td><td>Up to 90 days after you sign up, or sooner if you delete your account</td></tr>
             <tr><td>Shared route links</td><td>30 days from when you make the link, or sooner if you delete it</td></tr>
             <tr><td>Saved routes and plans</td><td>Until you delete them or your account</td></tr>
+            <tr><td>Membership and payment records in our database</td><td>Until you delete your account</td></tr>
+            <tr><td>Payment records held for us by Stripe</td><td>Six years after the end of the tax year they belong to, as tax law requires, even if you delete your account</td></tr>
             <tr><td>Server logs (IP, request metadata)</td><td>30 days</td></tr>
             <tr><td>Email-marketing list</td><td>Until you unsubscribe</td></tr>
             <tr><td>Backups</td><td>Rolling 30-day backup window; data in a backup is treated as deleted once it ages out of the window</td></tr>
           </tbody>
         </table>
       </div>
-      <p>When you delete your account, we erase your personal data from our live systems within 30 days. Backups containing your data are overwritten on the rolling schedule above.</p>
+      <p>When you delete your account, we erase your personal data from our live systems within 30 days, apart from the payment records above. Backups containing your data are overwritten on the rolling schedule above.</p>
 
       <h2 id="security">9. Data security</h2>
       <ul>
